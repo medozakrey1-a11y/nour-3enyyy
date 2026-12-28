@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251f">
+<title>Mimi's Christmas Wonderland</title>
+<style>
+:root{--night:#0b1918;--pine:#12372d;--pine2:#1d5943;--gold:#f6d58a;--cream:#fff7e8;--red:#b9414b;--pink:#f5b9c5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#285444 0,#142e28 38%,#091513 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(#000,transparent 85%)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.flake{position:absolute;top:-12px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
+header{text-align:center;padding:54px 18px 12px;position:relative}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--gold)}
+h1{font-size:clamp(36px,7vw,68px);font-weight:400;line-height:1.04;margin:15px 0 10px;text-shadow:0 5px 30px #0008}
+h1 span{color:var(--gold);font-style:italic}
+.subtitle{font:14px/1.7 Arial,sans-serif;color:#d7e5d9;letter-spacing:.06em}
+main{max-width:1000px;margin:auto;padding:10px 18px 70px}
+.scene{display:flex;justify-content:center;align-items:end;gap:clamp(12px,5vw,60px);min-height:420px;position:relative;margin:12px auto 4px}
+.tree-wrap{position:relative;width:min(58vw,390px);min-width:245px;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 15px 24px #0006)}
+.star{font-size:46px;color:#ffe49a;line-height:1;text-shadow:0 0 12px #ffd56d,0 0 35px #ffd56d;z-index:2;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{transform:scale(1.15);filter:brightness(1.35)}}
+.tree{width:100%;height:310px;position:relative;margin-top:-2px;filter:drop-shadow(0 12px 12px #03130d88)}
+.layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #176044;filter:drop-shadow(0 8px 2px #08251b);isolation:isolate}
+.layer:after{content:"";position:absolute;left:calc(var(--w) * -.82);top:calc(var(--h) * -.16);width:calc(var(--w) * 1.64);height:calc(var(--h) * .24);border-radius:50%;background:linear-gradient(180deg,#3b8a60aa,#0a3d2b00);filter:blur(3px)}
+.l1{top:0;--w:90px;--h:115px}.l2{top:51px;--w:130px;--h:145px;border-bottom-color:#14563e}.l3{top:112px;--w:170px;--h:175px;border-bottom-color:#104832}.l4{top:180px;--w:194px;--h:175px;border-bottom-color:#0d3b2c}
+.trunk{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:42px;height:46px;background:linear-gradient(90deg,#633c29,#9b6440,#543322);border-radius:4px;box-shadow:inset 5px 0 8px #3b2118}
+.garland{position:absolute;left:50%;transform:translateX(-50%) rotate(-5deg);width:78%;height:250px;top:9px;border-radius:50%;border-bottom:3px solid #f1cf78;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);filter:drop-shadow(0 0 5px #ffe29a)}
+.ornament{position:absolute;width:14px;height:14px;border-radius:50%;box-shadow:0 0 12px currentColor,inset -3px -3px 4px #0005;border:1px solid #ffffff88;animation:ornament-glow 2.4s ease-in-out infinite alternate}
+@keyframes ornament-glow{to{filter:brightness(1.55);box-shadow:0 0 19px currentColor,inset -3px -3px 4px #0005}}
+.o7{top:174px;left:20%;color:#a9d8ff;background:#a9d8ff}.o8{top:260px;left:53%;color:#f4d57c;background:#f4d57c}.o9{top:188px;left:78%;color:#ffb5b9;background:#ffb5b9}
+.o1{top:70px;left:43%;color:#ffb5b9;background:#ffb5b9}.o2{top:119px;left:28%;color:#f4d57c;background:#f4d57c}.o3{top:150px;left:65%;color:#a9d8ff;background:#a9d8ff}.o4{top:205px;left:42%;color:#ffb5b9;background:#ffb5b9}.o5{top:225px;left:72%;color:#f4d57c;background:#f4d57c}.o6{top:100px;left:72%;color:#f4d57c;background:#f4d57c}
+.snowman{width:150px;align-self:center;margin-bottom:35px;text-align:center;cursor:pointer;position:relative;z-index:2;transition:transform .25s}
+.snowman{animation:snowman-float 3.6s ease-in-out infinite}
+@keyframes snowman-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.snowman:hover{transform:translateY(-7px) rotate(-3deg)}
+.snowman .hint{font:11px Arial,sans-serif;color:#f7dfad;margin-top:10px;letter-spacing:.08em}
+.snow-body{position:relative;margin:auto;width:112px;height:148px;filter:drop-shadow(0 8px 9px #0005)}
+.head{position:absolute;top:0;left:22px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 32% 24%,#fff 0 17%,#f5fbf8 42%,#cbd8d5 100%);box-shadow:inset -7px -7px 0 #b8c9c5,0 5px 18px #0005}
+.head:before,.head:after{content:"";position:absolute;top:43px;width:11px;height:7px;border-radius:50%;background:#f3a5a8;opacity:.72}
+.head:before{left:8px}.head:after{right:8px}
+.bodyball{position:absolute;bottom:0;left:7px;width:100px;height:92px;border-radius:50%;background:radial-gradient(circle at 30% 20%,#fff 0 14%,#f1f7f4 48%,#c2d2ce 100%);box-shadow:inset -9px -7px 0 #b8c9c5}
+.eye{position:absolute;top:27px;width:6px;height:7px;border-radius:50%;background:#25312e;z-index:2}.eye.e1{left:42px}.eye.e2{left:66px}
+.nose{position:absolute;top:37px;left:53px;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:20px solid #e98c43;z-index:3}
+.smile{position:absolute;top:48px;left:48px;font:13px Arial;color:#485650;z-index:3}
+.scarf{position:absolute;top:59px;left:14px;width:87px;height:16px;border-radius:8px;background:repeating-linear-gradient(90deg,#a83442 0 9px,#f4d58a 9px 13px);z-index:4;transform:rotate(-5deg);box-shadow:0 3px 7px #0005;border:1px solid #ffffff55}
+.scarf:after{content:"";position:absolute;right:12px;top:8px;width:18px;height:36px;background:repeating-linear-gradient(0deg,#a83442 0 8px,#f4d58a 8px 12px);transform:rotate(-9deg);border-radius:0 0 5px 5px}
+.hat{position:absolute;top:-15px;left:32px;width:53px;height:24px;background:#9e303d;border-radius:8px 8px 2px 2px;z-index:5;transform:rotate(-5deg)}
+.hat:before{content:"";position:absolute;top:-10px;right:3px;width:12px;height:12px;border-radius:50%;background:#fff}
+.hat:after{content:"";position:absolute;bottom:-5px;left:-7px;width:67px;height:8px;border-radius:5px;background:#f4e9d5}
+.buttons{position:absolute;top:94px;left:54px;z-index:4;color:#53615b;font-size:13px;line-height:19px}
+.gifts-title{text-align:center;margin:18px 0 22px;font:12px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:800px;margin:0 auto}
+.gift{min-height:150px;border:1px solid #f2d38b66;border-radius:16px;background:linear-gradient(145deg,#ffffff12,#ffffff04);display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,background .25s;backdrop-filter:blur(6px)}
+.gift:hover{transform:translateY(-7px);border-color:var(--gold);background:#ffffff15}
+.gift-box{width:76px;height:59px;position:relative;background:linear-gradient(135deg,#d95b62,#9f2938);border-radius:4px;box-shadow:0 9px 18px #0004,0 0 0 1px #ffffff22;transition:filter .2s}
+.gift:before{content:"";position:absolute;inset:15% 20%;border-radius:50%;background:#f6d58a;filter:blur(24px);opacity:0;transition:opacity .25s}
+.gift:hover:before{opacity:.35}
+.gift-box:before{z-index:1}
+.gift-box:before{content:"";position:absolute;left:31px;top:0;width:14px;height:100%;background:var(--gold)}
+.gift-box:after{content:"";position:absolute;left:-5px;top:-9px;width:86px;height:13px;background:#d65a60;border-radius:4px}
+.bow{position:absolute;left:28px;top:-22px;width:22px;height:16px;border:5px solid var(--gold);border-radius:50% 50% 0 50%;transform:rotate(25deg)}
+.bow:after{content:"";position:absolute;left:12px;top:-5px;width:22px;height:16px;border:5px solid var(--gold);border-radius:50% 50% 50% 0;transform:rotate(-50deg)}
+.gift-label{font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f8e8c5;margin-top:23px}
+.gift.opened{opacity:.48;pointer-events:none}
+.gift.opened .gift-box{animation:gift-pop .55s ease forwards}
+@keyframes gift-pop{0%{transform:scale(1) rotate(0);filter:brightness(1)}22%{transform:scale(1.18) rotate(-8deg);filter:brightness(1.7)}48%{transform:scale(1.42) rotate(9deg);filter:brightness(2)}72%{transform:scale(.72) rotate(-12deg);opacity:.8}100%{transform:scale(0) rotate(30deg);opacity:0}}
+.particle{position:absolute;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:4;animation:burst .8s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(1) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.1) rotate(260deg);opacity:0}}
+footer{text-align:center;color:#b8c9bd;font:11px Arial,sans-serif;letter-spacing:.1em;padding:20px}
+.modal{position:fixed;inset:0;background:#06110fe8;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(9px)}
+.modal.show{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.letter{max-width:650px;width:100%;max-height:85vh;overflow:auto;position:relative;padding:36px clamp(22px,5vw,48px);border:1px solid #d9bd7d88;border-radius:20px;background:linear-gradient(145deg,#fff9eb,#f2e4c9);color:#35483c;box-shadow:0 25px 90px #0009;animation:letter-in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes letter-in{from{transform:translateY(35px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+.letter .kicker{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#9b7940}
+.letter h2{font-size:clamp(26px,5vw,38px);font-weight:400;margin:12px 0 18px;color:#315543}
+.letter p{font-family:Tahoma,Arial,sans-serif;font-size:17px;line-height:2;margin:0;white-space:pre-line;direction:rtl;text-align:right}
+.close{position:absolute;right:17px;top:14px;border:0;background:#315543;color:white;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+.signature{margin-top:25px;color:#9b7940;font-style:italic}
+@media(max-width:600px){header{padding-top:38px}.scene{min-height:340px;gap:0}.tree-wrap{width:62vw;min-width:205px}.tree{height:265px}.l1{--w:75px;--h:100px}.l2{top:50px;--w:108px;--h:125px}.l3{top:105px;--w:143px;--h:155px}.trunk{height:39px}.snowman{width:112px;transform:scale(.82);transform-origin:center;margin-left:-13px;margin-bottom:24px}.snowman:hover{transform:scale(.82) translateY(-7px)}.gifts{gap:9px}.gift{min-height:126px;border-radius:12px}.gift-box{transform:scale(.82)}.gift-label{font-size:10px;letter-spacing:.06em;margin-top:17px}.letter{padding:34px 22px}.letter p{font-size:15px;line-height:1.8}}
+@media(max-width:370px){.scene{gap:0}.tree-wrap{min-width:185px}.snowman{margin-left:-24px;transform:scale(.75)}.snowman:hover{transform:scale(.75) translateY(-7px)}.gifts{gap:6px}.gift-label{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<header>
+  <div class="eyebrow">A little winter magic, made for you</div>
+  <h1>Mimi's <span>Christmas</span><br>Wonderland</h1>
+  <div class="subtitle">A little world of warmth, wishes, and love — just for you.</div>
+</header>
+<main>
+  <section class="scene" aria-label="Christmas tree and Mimi the snowman">
+    <div class="tree-wrap" aria-label="Christmas tree">
+      <div class="star">★</div>
+      <div class="tree">
+        <div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div><div class="layer l4"></div>
+        <div class="garland"></div>
+        <i class="ornament o1"></i><i class="ornament o2"></i><i class="ornament o3"></i>
+        <i class="ornament o4"></i><i class="ornament o5"></i><i class="ornament o6"></i>
+        <i class="ornament o7"></i><i class="ornament o8"></i><i class="ornament o9"></i>
+        <div class="trunk"></div>
+      </div>
+    </div>
+    <div class="snowman" id="mimi" role="button" tabindex="0" aria-label="Say hello to Mimi">
+      <div class="snow-body">
+        <div class="bodyball"></div><div class="head"></div>
+        <i class="eye e1"></i><i class="eye e2"></i><i class="nose"></i><div class="smile">⌣</div>
+        <div class="scarf"></div><div class="hat"></div><div class="buttons">•<br>•<br>•</div>
+      </div>
+      <div class="hint">TAP TO MEET MIMI</div>
+    </div>
+  </section>
+  <div class="gifts-title">Three little gifts, just for you</div>
+  <section class="gifts">
+    <button class="gift" data-letter="0" aria-label="Open gift one"><span class="gift-box"><i class="bow"></i></span><span class="gift-label">A New Year Wish</span></button>
+    <button class="gift" data-letter="1" aria-label="Open gift two"><span class="gift-box"><i class="bow"></i></span><span class="gift-label">My Wishes for You</span></button>
+    <button class="gift" data-letter="2" aria-label="Open gift three"><span class="gift-box"><i class="bow"></i></span><span class="gift-label">A Little Reminder</span></button>
+  </section>
+</main>
+<footer>MADE WITH LOVE · DECEMBER 2026</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+  <article class="letter">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div class="kicker">A little note for you</div>
+    <h2 id="letter-title"></h2>
+    <p id="letter-text"></p>
+    <div class="signature">With all my heart ♡</div>
+  </article>
+</div>
+<script>
+const notes = [
+{
+title:"سنة سعيدة يا نور عيوني ♡",
+text:"سنة سعيدة عليكي يا نور عيوني، يارب تكون سنة كلها فرحة وسعادة ليكي يا مريومتي، يا حياتي يا قلبي يا كل عمري. أنتِ والله بحبك أوي ومحبتش قدك خالص الفترة دي. والله بنتي وعزوتي وأهلي وبيتي وحياتي وكل ناسي وكل حبايبي وكل وقتي ومسؤوليتي وأمي وصاحبتي وسري وأماني. أجمل حاجة والله في حياتي."
+},
+{
+title:"كل الفرح والسعادة ليكي ♡",
+text:"بتمنالك بجد السنة دي تكون فرحة وسعادة عليكي، وديماً مبسوطة، مشوفكيش زعلانة أبداً. وربنا يسعدك ويسعد قلبك ويعوضك خير عن كل حاجة يا حبيبي، وأشوفك أفضل إنسانة وأجمل بنوتة وأشطر رسامة. وأشوفك بأحسن الدرجات وأحسن الأحوال يا رب. وربنا يفرحك بأختك يا رب يا رومي، ويخليلك الحجة أمنية ويهدي لك الحج حودة. يا رب تكون سنة جديدة عليكم كلكم فيها فرحة وسعادة، ويبعد عنك وعن اللي بتحبيهم أي زعل يا حياتي."
+},
+{
+title:"افتكري دايماً إنك مميزة ♡",
+text:"على فكرة أنتِ أجمل صاحبة بالنسبالي، وصاحبِة بنت جدعة أوي وطيبة أوي وحنينة وكتكوتة خالص وجميلة. وأي حد والله يتمنى يكون صاحبك، ويتمنى إن إنسانة نضيفة زيك تكون في حياته. والله يا رومي إياكي يا حبيبي تغيري من نفسك عشان أي حد، وخليكي ديماً على تربيتك وأخلاقك يا حبيبي. وخليكي ديماً ممتنة لربنا بأي حاجة معاكي ولو صغيرة يا روحي. بحبك أوي."
+}
+];
+const modal=document.getElementById('modal'), title=document.getElementById('letter-title'), body=document.getElementById('letter-text');
+function openNote(i){title.textContent=notes[i].title;body.textContent=notes[i].text;modal.classList.add('show');document.body.style.overflow='hidden'}
+function closeNote(){modal.classList.remove('show');document.body.style.overflow=''}
+document.querySelectorAll('.gift').forEach(btn=>btn.addEventListener('click',()=>{
+ if(btn.classList.contains('opened'))return;
+ const r=btn.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+ const colors=['#f6d58a','#f5b9c5','#fff7e8','#b9414b','#9ed8bc'];
+ for(let n=0;n<64;n++){const p=document.createElement('i');p.className='particle';p.style.left=(cx-r.left)+'px';p.style.top=(cy-r.top)+'px';p.style.width=(5+Math.random()*7)+'px';p.style.height=(5+Math.random()*7)+'px';p.style.background=colors[n%colors.length];p.style.borderRadius=n%3===0?'50%':'2px';p.style.boxShadow='0 0 9px '+colors[n%colors.length];p.style.setProperty('--x',(Math.cos(n/64*Math.PI*2)*(45+Math.random()*125))+'px');p.style.setProperty('--y',(Math.sin(n/64*Math.PI*2)*(45+Math.random()*125))+'px');btn.appendChild(p);setTimeout(()=>p.remove(),1000)}
+ btn.classList.add('opened');setTimeout(()=>openNote(Number(btn.dataset.letter)),430);
+}));
+document.getElementById('close').addEventListener('click',closeNote);
+modal.addEventListener('click',e=>{if(e.target===modal)closeNote()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNote()});
+function mimiHello(){title.textContent='Hello from Mimi!';body.textContent='hello my girl im mimi .im here for you sweetie.';modal.classList.add('show');document.body.style.overflow='hidden'}
+const mimi=document.getElementById('mimi');mimi.addEventListener('click',mimiHello);mimi.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mimiHello()}});
+const snow=document.getElementById('snow');
+for(let i=0;i<42;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';f.style.animationDuration=(8+Math.random()*14)+'s';f.style.animationDelay=(-Math.random()*20)+'s';snow.appendChild(f)}
+</script>
+</body>
+</html>
